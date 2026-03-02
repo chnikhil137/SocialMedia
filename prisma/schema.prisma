@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String             @id @default(uuid())
+  name              String
+  email             String             @unique
+  password          String
+  createdAt         DateTime           @default(now()) @map("created_at")
+  instagramAccounts InstagramAccount[]
+  posts             Post[]
+  analytics         DailyAnalytics[]
+  systemLogs        SystemLog[]
+
+  @@map("Users")
+}
+
+model InstagramAccount {
+  id                     String    @id @default(uuid())
+  userId                 String    @map("user_id")
+  igUserId               String    @map("ig_user_id")
+  username               String
+  accessTokenEncrypted   String    @map("access_token_encrypted")
+  tokenExpiresAt         DateTime? @map("token_expires_at")
+  
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("InstagramAccounts")
+}
+
+model Post {
+  id              String   @id @default(uuid())
+  igPostId        String   @unique @map("ig_post_id")
+  userId          String   @map("user_id")
+  date            DateTime
+  caption         String?
+  mediaType       String   @map("media_type")
+  reach           Int      @default(0)
+  impressions     Int      @default(0)
+  likes           Int      @default(0)
+  comments        Int      @default(0)
+  saves           Int      @default(0)
+  shares          Int      @default(0)
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("Posts")
+}
+
+model DailyAnalytics {
+  id              String   @id @default(uuid())
+  userId          String   @map("user_id")
+  date            DateTime
+  followers       Int      @default(0)
+  reach           Int      @default(0)
+  engagement      Float    @default(0)
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("DailyAnalytics")
+}
+
+model SystemLog {
+  id              String   @id @default(uuid())
+  userId          String?  @map("user_id")
+  event           String
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("SystemLogs")
+}

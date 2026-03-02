@@ -1,0 +1,135 @@
+
+> creatorscope@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+
+ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 5 errors:
+./src/components/Sidebar.tsx:3:10
+Ecmascript file had an error
+  1 | import Link from 'next/link';
+  2 | import { Home, LineChart, Users, DollarSign, Calendar, Settings, Instagram } from 'lucide-react';
+> 3 | import { usePathname } from 'next/navigation';
+    |          ^^^^^^^^^^^
+  4 |
+  5 | const navigation = [
+  6 |     { name: 'Overview', href: '/dashboard', icon: Home },
+
+You're importing a component that needs `usePathname`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+Import trace:
+  Server Component:
+    ./src/components/Sidebar.tsx
+    ./src/components/DashboardLayout.tsx
+    ./src/app/dashboard/layout.tsx
+
+
+./src/app/dashboard/revenue/page.tsx:4:1
+Export CardDescription doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Input } from "@/components/ui/input";
+  6 | import { DollarSign, TrendingUp, Youtube, Instagram as InstagramIcon } from "lucide-react";
+  7 |
+
+The export CardDescription was not found in module [project]/src/components/ui/card.tsx [app-client] (ecmascript).
+Did you mean to import Card?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/dashboard/revenue/page.tsx [Client Component Browser]
+    ./src/app/dashboard/revenue/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/dashboard/revenue/page.tsx [Client Component SSR]
+    ./src/app/dashboard/revenue/page.tsx [Server Component]
+
+
+./src/app/dashboard/revenue/page.tsx:4:1
+Export CardDescription doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Input } from "@/components/ui/input";
+  6 | import { DollarSign, TrendingUp, Youtube, Instagram as InstagramIcon } from "lucide-react";
+  7 |
+
+The export CardDescription was not found in module [project]/src/components/ui/card.tsx [app-ssr] (ecmascript).
+Did you mean to import Card?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/dashboard/revenue/page.tsx [Client Component Browser]
+    ./src/app/dashboard/revenue/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/dashboard/revenue/page.tsx [Client Component SSR]
+    ./src/app/dashboard/revenue/page.tsx [Server Component]
+
+
+./src/app/dashboard/settings/page.tsx:3:1
+Export CardDescription doesn't exist in target module
+  1 | "use client";
+  2 |
+> 3 | import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  4 | import { Button } from "@/components/ui/button";
+  5 | import { Input } from "@/components/ui/input";
+  6 | import { Instagram, LogOut } from "lucide-react";
+
+The export CardDescription was not found in module [project]/src/components/ui/card.tsx [app-client] (ecmascript).
+Did you mean to import Card?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/dashboard/settings/page.tsx [Client Component Browser]
+    ./src/app/dashboard/settings/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/dashboard/settings/page.tsx [Client Component SSR]
+    ./src/app/dashboard/settings/page.tsx [Server Component]
+
+
+./src/app/dashboard/settings/page.tsx:3:1
+Export CardDescription doesn't exist in target module
+  1 | "use client";
+  2 |
+> 3 | import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  4 | import { Button } from "@/components/ui/button";
+  5 | import { Input } from "@/components/ui/input";
+  6 | import { Instagram, LogOut } from "lucide-react";
+
+The export CardDescription was not found in module [project]/src/components/ui/card.tsx [app-ssr] (ecmascript).
+Did you mean to import Card?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/dashboard/settings/page.tsx [Client Component Browser]
+    ./src/app/dashboard/settings/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/dashboard/settings/page.tsx [Client Component SSR]
+    ./src/app/dashboard/settings/page.tsx [Server Component]
+
+
+    at <unknown> (./src/components/Sidebar.tsx:3:10)
+    at <unknown> (./src/app/dashboard/revenue/page.tsx:4:1)
+    at <unknown> (./src/app/dashboard/revenue/page.tsx:4:1)
+    at <unknown> (./src/app/dashboard/settings/page.tsx:3:1)
+    at <unknown> (./src/app/dashboard/settings/page.tsx:3:1)
